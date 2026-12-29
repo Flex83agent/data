@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does your data actually live?</title>
+<meta name="description" content="A two-minute read for teams that want to use AI on their own data. Tap the systems you run and see where you stand.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Where does your data actually live?">
+<meta property="og:description" content="Tap the systems you run and see where your data stands. Two minutes.">
+<meta property="og:url" content="https://flex83agent.github.io/data/">
+<meta property="og:image" content="https://flex83agent.github.io/data/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap">
+<style>
+/* Same look as the full deck: white, black, one yellow; Newsreader over Geist. */
+:root{color-scheme:light dark;--paper:light-dark(#fff,#000);--tint:light-dark(#f3f3f4,#151517);--ink:light-dark(#0a0a0a,#fff);--ink2:light-dark(#4a4a52,#b9b9c1);--line:light-dark(#d8d8dd,#303035);--mark:#ffd60a;--on:#0a0a0a;--hl:light-dark(#ffd60a,rgba(255,214,10,.5));--serif:Newsreader,"Iowan Old Style",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Geist,"Helvetica Neue","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+section{padding:clamp(56px,9vw,112px) max(6vw,20px)}
+section>div{max-width:1120px;margin:auto}
+h2{font:400 clamp(34px,5.4vw,56px)/1.05 var(--serif);letter-spacing:-.02em;margin:0;max-width:18em;text-wrap:balance}
+p{margin:16px 0 0;max-width:38em}.soft{color:var(--ink2)}small{display:block;font-size:14px;line-height:1.45;color:var(--ink2);margin-top:14px}
+.hl{background:linear-gradient(transparent 56%,var(--hl) 56%,var(--hl) 90%,transparent 90%)}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.big{font:400 clamp(96px,19vw,190px)/.85 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips button{min-height:46px;padding:8px 18px;border:2px solid var(--ink);border-radius:99px;background:var(--paper);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:var(--on)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{min-height:min(92svh,860px);display:grid;position:relative;overflow:hidden;padding-top:clamp(36px,6vw,72px)}
+.hero>div{width:100%;margin-block:0;display:flex;flex-direction:column;position:relative;z-index:1}
+h1{font:400 clamp(52px,10.4vw,124px)/.96 var(--serif);letter-spacing:-.03em;margin:0}
+.hero p{max-width:25em;margin-top:22px}
+#yarn{position:absolute;right:-4vw;bottom:-10px;width:min(74vw,800px);height:auto;aspect-ratio:1.25}
+#yarn path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 5s ease-out}
+#yarn circle{fill:var(--mark);stroke:var(--ink);stroke-width:2.4}
+@keyframes draw{from{stroke-dashoffset:1}}
+@media(max-width:700px){.hero{min-height:600px}#yarn{width:104vw;right:-14vw;bottom:-26px}}
+</style>
+<section class="hero">
+  <svg id="yarn" viewBox="0 0 750 600" aria-hidden="true"></svg>
+  <div>
+    <h1>Where does<br>your data<br>actually live?</h1>
+    <p class="soft">A two-minute read for teams that want to use AI on their own data. Tap through it and see where you stand.</p>
+  </div>
+</section>
+
+<style>
+.count{background:var(--tint)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px;align-items:center;margin-top:28px}
+#net{width:100%;height:auto;display:block}
+#net line{stroke:var(--ink);stroke-width:1.6;opacity:.75}#net .hub{fill:var(--mark);stroke:var(--ink);stroke-width:2.4}
+#net .dot{fill:var(--tint);stroke:var(--ink);stroke-width:2.4}#net text{font:500 17px Geist,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--tint);stroke-width:6px;stroke-linejoin:round}#net .in{fill:var(--on);stroke:none;font-weight:600}
+#say{min-height:3.2em}
+.count .chips button{background:var(--tint)}.count .chips button[aria-pressed=true]{background:var(--mark)}
+#join{margin-top:26px;min-height:52px;padding:10px 24px;border:0;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:600}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}#net text{font-size:25px}}
+</style>
+<section class="count"><div>
+  <h2>Every system you add has to learn to talk to the others.</h2>
+  <p class="soft">Here are six common ones. Tap to match what you run.</p>
+  <div class="chips" id="sys"></div>
+  <div class="grid">
+    <div aria-live="polite">
+      <span class="big hl" id="n">15</span>
+      <p id="say"></p>
+      <button id="join" type="button" aria-pressed="false">Put one shared layer under them</button>
+      <small>If every pair is linked directly: systems&nbsp;× (systems&nbsp;−&nbsp;1)&nbsp;÷&nbsp;2.</small>
+    </div>
+    <svg id="net" viewBox="0 0 640 500" role="img" aria-label="The systems you picked and the links between them"></svg>
+  </div>
+</div></section>
+
+<style>
+.bar{margin-top:30px}.bar b{display:flex;justify-content:space-between;gap:16px;font-weight:500;align-items:baseline}
+.bar span{flex:none;font:400 clamp(40px,7vw,68px)/1 var(--serif)}
+.bar i{display:block;height:clamp(28px,5vw,48px);margin-top:10px;border-radius:4px;background:var(--mark)}
+.bar+.bar i{background:var(--ink)}
+</style>
+<section><div>
+  <h2>That is where the time goes. The model is the smaller part.</h2>
+  <div class="bar"><b>Preparing, cleaning and charting data <span>51%</span></b><i style="width:100%"></i></div>
+  <div class="bar"><b>Choosing and training models <span>18%</span></b><i style="width:35.3%"></i></div>
+  <small>Share of working time reported by people who work with data. Source: Anaconda, State of Data Science 2022.</small>
+</div></section>
+
+<style>
+.layer{background:var(--mark);color:var(--on)}.layer .soft{color:#33300f}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:40px}
+.three div{border-top:2px solid var(--on);padding-top:16px}.three h3{font:400 30px/1.1 var(--serif);margin:0}.three p{margin-top:8px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-top:44px}.proof b{font:400 clamp(56px,9vw,96px)/1 var(--serif);letter-spacing:-.03em}.proof span{max-width:22em}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="layer"><div>
+  <h2>Flex83 is the shared layer.</h2>
+  <p>It sits on top of the systems you already run, so nothing has to be replaced.</p>
+  <div class="three">
+    <div><h3>Connect</h3><p>Machines, apps and business systems plug in once.</p></div>
+    <div><h3>Clean</h3><p>The same customer or asset means the same thing everywhere.</p></div>
+    <div><h3>Use</h3><p>The data is ready for reporting and AI, alongside Databricks, Azure or AWS if you have them.</p></div>
+  </div>
+  <div class="proof"><b>83M+</b><span>devices run on it in production today.</span></div>
+</div></section>
+
+<style>
+#probs{display:grid;gap:10px;margin-top:28px;max-width:760px}
+#probs button{display:flex;gap:16px;align-items:center;text-align:left;min-height:64px;padding:12px 18px;border:2px solid var(--line);border-radius:14px;background:var(--paper);font-size:18px;line-height:1.35}
+#probs button::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink)}
+#probs button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:var(--on)}
+#probs button[aria-pressed=true]::before{border-color:var(--on);background:var(--on);box-shadow:inset 0 0 0 4px var(--mark)}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.go a,.go button{min-height:54px;padding:13px 26px;border-radius:12px;border:2px solid var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;background:var(--ink);color:var(--paper)}
+.go button{background:var(--paper);color:var(--ink)}
+#msg{margin-top:24px;padding:18px 20px;background:var(--tint);border-radius:14px;max-width:760px;white-space:pre-line;user-select:all}
+footer{padding:28px max(6vw,20px) 44px;border-top:2px solid var(--ink);color:var(--ink2);font-size:15px}
+</style>
+<section><div>
+  <h2>Pick one data problem. We solve it with you, free.</h2>
+  <p class="soft">It is a free proof of concept, on your own data. If it works, you carry on with pay as you go. If it does not, you stop there.</p>
+  <div id="probs"></div>
+  <div class="go">
+    <a href="https://bookings.cloud.microsoft/bookwithme/user/c6aff69fd0bf4a3994be21d796ae20f1@iot83.us/meetingtype/6XF63h9Paki4l-i16fzimg2?anonymous&amp;ismsaljsauthenabled">Pick a slot</a>
+    <button id="copy" type="button">Copy my answer</button>
+  </div>
+  <div id="msg"></div>
+  <small id="hint" role="status">Not ready for a call? Copy this and send it to me on LinkedIn. Nothing you tap here is saved or sent.</small>
+</div></section>
+<footer>Ankit Sharma, IoT83. Flex83 is a product of IoT83.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* tangled thread */
+{
+  const p=[[0,560],[70,556],[150,540],[230,480]],N=300;
+  for(let i=0;i<=N;i++){const t=i/N*Math.PI*11+2.6,r=235*(.34+.66*Math.abs(Math.sin(t*.37+.9)))*(.82+.18*Math.sin(t*1.9));p.push([470+r*Math.cos(t+.55*Math.sin(t*.71)),330+.9*r*Math.sin(t+.4*Math.cos(t*.53))])}
+  const f=v=>v.toFixed(1);let d='M'+p[0].map(f);
+  for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],e=p[Math.min(p.length-1,i+2)];d+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(f)}
+  $('yarn').innerHTML=`<path pathLength="1" d="${d}"/>`+[24,66,108,150,192,234,276].map(k=>`<circle cx="${f(p[k][0])}" cy="${f(p[k][1])}" r="10"/>`).join('');
+}
+/* systems and links */
+const S=['Machines and devices','ERP','CRM','Service','Spreadsheets','Reporting and BI','Quality or lab','Customer app'];
+const short=['Machines','ERP','CRM','Service','Spreadsheets','Reporting','Quality','Customer app'];
+const P=['Machine or device data that never reaches a report','The same customer or asset stored differently in two systems','An AI project that is waiting for clean data','Something else'];
+let on=new Set([0,1,2,3,4,5]),joined=false,prob=-1,picked=false;
+$('sys').innerHTML=S.map((t,i)=>`<button type="button" data-s="${i}">${t}</button>`).join('');
+$('probs').innerHTML=P.map((t,i)=>`<button type="button" data-p="${i}">${t}</button>`).join('');
+const text=()=>`Hi Ankit, the data problem I would pick first: ${prob<0?'(tap one above)':P[prob].toLowerCase().replace(/\bai\b/,'AI')}.`+(picked&&on.size?`\nSystems we run: ${[...on].sort().map(i=>S[i]).join(', ')}.`:'');
+function draw(){
+  const a=[...on].sort(),n=a.length,links=n*(n-1)/2,k=joined?n:links;
+  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',on.has(+b.dataset.s)));
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',prob==b.dataset.p));
+  $('n').textContent=k;
+  $('say').textContent=n<2?'Tap at least two systems to see the links between them.':joined?`${k} links for ${n} systems. Each one plugs in once, and the next one adds a single link.`:`${links==1?'link':'links'} to keep ${n} systems talking. The next one you add brings ${n} more.`;
+  $('join').textContent=joined?'Show the direct links again':'Put one shared layer under them';$('join').setAttribute('aria-pressed',joined);
+  const q=a.map((_,i)=>{const t=-Math.PI/2+i*2*Math.PI/Math.max(n,1);return[320+215*Math.cos(t),250+185*Math.sin(t)]});
+  let h='';
+  if(joined)q.forEach(c=>h+=`<line x1="${c[0]}" y1="${c[1]}" x2="320" y2="250"/>`);
+  else q.forEach((c,i)=>q.slice(i+1).forEach(e=>h+=`<line x1="${c[0]}" y1="${c[1]}" x2="${e[0]}" y2="${e[1]}"/>`));
+  if(joined)h+='<rect class="hub" x="225" y="220" width="190" height="60" rx="14"/><text class="in" x="320" y="256" text-anchor="middle">Shared layer</text>';
+  q.forEach((c,i)=>{const up=c[1]<250;h+=`<circle class="dot" cx="${c[0]}" cy="${c[1]}" r="13"/><text x="${Math.min(560,Math.max(80,c[0]))}" y="${c[1]+(up?-24:38)}" text-anchor="middle">${short[a[i]]}</text>`});
+  $('net').innerHTML=h;$('msg').textContent=text();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){const i=+b.dataset.s;picked=true;on.has(i)?on.delete(i):on.add(i)}
+  else if(b.dataset.p)prob=prob==b.dataset.p?-1:+b.dataset.p;
+  else if(b.id=='join')joined=!joined;
+  else if(b.id=='copy'){
+    if(prob<0){$('hint').textContent='Tap one of the problems above first.';return}
+    navigator.clipboard.writeText(text()).then(()=>{$('hint').textContent='Copied. Paste it into our LinkedIn chat.'},()=>{$('hint').textContent='Press and hold the text above to copy it, then paste it into our LinkedIn chat.'});return}
+  draw();
+});
+draw();
+}
+</script>
+</body>
+</html>
